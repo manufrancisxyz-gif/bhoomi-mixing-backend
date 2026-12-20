@@ -9,6 +9,12 @@
   // Chladni field of a square plate, modes n and m. Range about -2..2.
   const chladni = (n, m, u, v) => Math.cos(n * PI * u) * Math.cos(m * PI * v) - Math.cos(m * PI * u) * Math.cos(n * PI * v);
 
+  // Hold the simulation until the page has painted, so it never delays the first view.
+  let ready = false; const waiting = [];
+  const go = () => { ready = true; waiting.splice(0).forEach((f) => f()); };
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+  if (document.readyState === 'complete') idle(go); else addEventListener('load', () => idle(go), { once: true });
+
   function Sand(canvas, opts = {}) {
     const ctx = canvas.getContext('2d');
     const css = getComputedStyle(document.documentElement);
@@ -89,6 +95,7 @@
       raf = requestAnimationFrame(frame);
     }
     function update() {
+      if (!ready) { if (!waiting.includes(update)) waiting.push(update); return; }
       const go = visible && !asleep && !reduce.matches && !document.hidden;
       if (go && !running) { running = true; raf = requestAnimationFrame(frame); }
       if (!go && running) { running = false; cancelAnimationFrame(raf); }
