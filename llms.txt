@@ -1,6 +1,6 @@
 # Bhoomi Records
 
-> Independent record label from Kochi, Kerala, India, founded in 2025, for artists who fit no box. Also offers online mixing and mastering.
+> Bhoomi Records is an independent record label based in Kochi, Kerala, India, founded in 2025, for artists who fit no box. It also offers online mixing and mastering to artists in Kerala, across India and abroad.
 
 Bhoomi means earth in Sanskrit. The label handles the legal, business and creative sides so its artists can focus on the work. Contact: hello@bhoomirecords.com. Instagram: @bhoomirecords.
 
@@ -12,4 +12,4 @@ Bhoomi means earth in Sanskrit. The label handles the legal, business and creati
 ## Pages
 
 - [Home](https://bhoomirecords.com/): every release, the artists, about the label, contact.
-- [Mixing and mastering](https://bhoomirecords.com/mixing): upload stems, review the mix on a private waveform page with timed notes, download the final track.
+- [Online mixing and mastering from Kochi, Kerala](https://bhoomirecords.com/mixing): mixing, mastering, or both. Upload stems (ZIP, folder, WAV, AIFF, FLAC, MP3, M4A or OGG), review the mix on a private waveform page with timed notes, download the final track.

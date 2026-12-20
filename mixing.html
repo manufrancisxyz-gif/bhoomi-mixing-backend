@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Online mixing and mastering | Bhoomi Records</title>
-<meta name="description" content="Send your stems to Bhoomi Records for mixing and mastering. Review the mix on a private waveform page with timed notes, then download the final track."/>
+<title>Online mixing and mastering from Kochi, Kerala | Bhoomi Records</title>
+<meta name="description" content="Online mixing and mastering from Bhoomi Records, an independent label in Kochi, Kerala. Upload your stems, review the mix with timed notes, download the final track."/>
 <link rel="canonical" href="https://bhoomirecords.com/mixing"/>
 <meta name="theme-color" content="#121009"/>
 <meta property="og:type" content="website"/>
@@ -15,15 +15,53 @@
 <meta property="og:image" content="https://bhoomirecords.com/og.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Bhoomi Records wordmark beside album covers from tsoj and JORJ."/>
+<meta property="og:locale" content="en_IN"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Service","name":"Mixing and mastering","serviceType":"Audio mixing and mastering","url":"https://bhoomirecords.com/mixing","provider":{"@type":"Organization","@id":"https://bhoomirecords.com/#label","name":"Bhoomi Records","url":"https://bhoomirecords.com/","address":{"@type":"PostalAddress","addressLocality":"Kochi","addressRegion":"Kerala","addressCountry":"IN"}},"areaServed":"Worldwide"}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Service",
+   "@id": "https://bhoomirecords.com/mixing#service",
+   "name": "Online mixing and mastering",
+   "serviceType": "Audio mixing and mastering",
+   "description": "Online mixing, mastering, or both, from Bhoomi Records in Kochi, Kerala. Upload stems, review the mix on a private waveform page with timed comments, then download the final track.",
+   "url": "https://bhoomirecords.com/mixing",
+   "provider": {"@type": "Organization", "@id": "https://bhoomirecords.com/#label", "name": "Bhoomi Records", "url": "https://bhoomirecords.com/", "address": {"@type": "PostalAddress", "addressLocality": "Kochi", "addressRegion": "Kerala", "addressCountry": "IN"}},
+   "areaServed": ["Kerala", "India", "Worldwide"],
+   "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services", "itemListElement": [
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mixing"}},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mastering"}},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Mixing and mastering"}}
+   ]}
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://bhoomirecords.com/mixing#page",
+   "url": "https://bhoomirecords.com/mixing",
+   "name": "Online mixing and mastering from Kochi, Kerala",
+   "isPartOf": {"@id": "https://bhoomirecords.com/#site"},
+   "about": {"@id": "https://bhoomirecords.com/mixing#service"},
+   "inLanguage": "en"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Bhoomi Records", "item": "https://bhoomirecords.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Mixing and mastering", "item": "https://bhoomirecords.com/mixing"}
+   ]
+  }
+ ]
+}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Instrument+Sans:wght@400;500&family=Fragment+Mono&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
 <noscript><link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Instrument+Sans:wght@400;500&family=Fragment+Mono&display=swap" rel="stylesheet"/></noscript>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="apple-touch-icon" href="/logo.png"/>
 <link rel="stylesheet" href="/site.css?v=3"/>
 </head>
 <body>
@@ -52,7 +90,7 @@
 <header class="app-head">
 <div class="container">
 <h1>Send us your stems.</h1>
-<p class="lead">Mixing, mastering, or both. Upload your files here and you get a private review link back, where you can play the mix and leave a comment at any second of it.</p>
+<p class="lead">Mixing, mastering, or both, online from Bhoomi Records in Kochi, Kerala. Upload your files here and you get a private review link back, where you can play the mix and leave a comment at any second of it.</p>
 </div>
 <canvas class="sand sand--strip" data-mode="3,7" aria-hidden="true"></canvas>
 </header>
@@ -127,6 +165,16 @@
 </form>
 </div>
 </div>
+<section class="about" aria-labelledby="online-h">
+<div class="container">
+<h2 id="online-h" class="statement">Mixed from Kochi, sent anywhere.</h2>
+<div class="about-cols">
+<p>Bhoomi Records mixes and masters music online from Kochi, Kerala. Send your stems from anywhere in Kerala, the rest of India or abroad; the whole job happens on this page and your private review link.</p>
+<p>Send stems as a ZIP, a folder, or loose WAV, AIFF, FLAC, MP3, M4A or OGG files. Add the BPM and your notes: references, what you love about the rough mix, what bothers you. Choose mixing, mastering, or both.</p>
+<p>You review the mix on a private page with the track’s waveform and leave a comment at any second of it. When it’s right, you download the final file. Questions first? Write to <a class="link" href="mailto:hello@bhoomirecords.com">hello@bhoomirecords.com</a>.</p>
+</div>
+</div>
+</section>
 </main>
 <footer class="footer footer--small">
 <div class="container">
@@ -138,7 +186,7 @@
 <li><a href="/#contact">Contact</a></li>
 <li><a href="/mixing">Mixing</a></li>
 </ul>
-<p class="footer-legal">© 2025 Bhoomi Records</p>
+<p class="footer-legal">© 2025–2026 Bhoomi Records, Kochi, Kerala</p>
 </div>
 </div>
 </footer>
