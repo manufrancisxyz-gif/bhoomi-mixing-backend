@@ -9,12 +9,12 @@
   --color-error: oklch(72% 0.15 27); --color-success: oklch(76% 0.13 150);
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(15% 0.03 160); --color-paper-2: oklch(19.5% 0.035 160); --color-paper-3: oklch(24% 0.038 160);
-  --color-ink: oklch(94% 0.025 140); --color-ink-2: oklch(84% 0.04 145); --color-muted: oklch(72% 0.035 150);
-  --color-rule: oklch(29% 0.035 160); --color-rule-2: oklch(40% 0.04 158);
-  --color-accent: oklch(74% 0.12 55); --color-accent-2: oklch(58% 0.1 50); --color-accent-ink: oklch(17% 0.03 160); --color-focus: oklch(78% 0.14 55);
-  --font-display: "Unbounded", ui-sans-serif, system-ui, sans-serif; --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-display);
-  --radius-card: 0; --radius-pill: 0; --rule-hair: 1px;
-  --shadow-card: 0 24px 48px -24px oklch(6% 0.03 160 / 0.7);
-  --tracking-display: -0.03em; --display-weight: 500; --display-stretch: 100%;
+  --color-paper: oklch(13% 0.012 70); --color-paper-2: oklch(17% 0.014 70); --color-paper-3: oklch(22% 0.016 70);
+  --color-ink: oklch(93% 0.025 85); --color-ink-2: oklch(82% 0.03 80); --color-muted: oklch(68% 0.025 75);
+  --color-rule: oklch(27% 0.015 70); --color-rule-2: oklch(40% 0.02 70);
+  --color-accent: oklch(90% 0.2 120); --color-accent-2: oklch(72% 0.17 125); --color-accent-ink: oklch(16% 0.03 120); --color-focus: oklch(90% 0.2 120);
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif; --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif; --font-mono: "Fragment Mono", ui-monospace, monospace; --font-outlier: var(--font-display);
+  --radius-card: 0; --radius-pill: 999px; --rule-hair: 1px;
+  --shadow-card: 0 30px 60px -30px oklch(4% 0.01 70 / 0.8);
+  --tracking-display: -0.025em; --display-weight: 700; --display-stretch: 100%;
 }

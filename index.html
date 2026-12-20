@@ -1,180 +1,430 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add('js');</script>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Bhoomi Records</title>
-<meta name="description" content="Bhoomi Records is an independent record label for tsoj, JORJ. and artists who fit no box."/>
+<title>Bhoomi Records | Independent record label for tsoj and JORJ.</title>
+<meta name="description" content="Bhoomi Records is an independent label from Kochi for tsoj, JORJ. and artists who fit no box. Hear every release, or send us your stems for mixing."/>
+<link rel="canonical" href="https://bhoomirecords.com/"/>
+<meta name="theme-color" content="#121009"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Bhoomi Records"/>
+<meta property="og:title" content="Bhoomi Records: music that grew from the ground up"/>
+<meta property="og:description" content="An independent record label for tsoj, JORJ. and artists who fit no box. Every release, and mixing for your own stems."/>
+<meta property="og:url" content="https://bhoomirecords.com/"/>
+<meta property="og:image" content="https://bhoomirecords.com/og.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Bhoomi Records wordmark beside album covers from tsoj and JORJ."/>
+<meta property="og:locale" content="en_US"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://bhoomirecords.com/#label",
+   "name": "Bhoomi Records",
+   "alternateName": "Bhoomi",
+   "url": "https://bhoomirecords.com/",
+   "logo": "https://bhoomirecords.com/favicon.svg",
+   "image": "https://bhoomirecords.com/og.png",
+   "email": "hello@bhoomirecords.com",
+   "foundingDate": "2025",
+   "foundingLocation": {"@type": "Place", "name": "Kochi, Kerala, India"},
+   "address": {"@type": "PostalAddress", "addressLocality": "Kochi", "addressRegion": "Kerala", "addressCountry": "IN"},
+   "sameAs": ["https://www.instagram.com/bhoomirecords/"],
+   "description": "Independent record label for artists who fit no box, with an online mixing and mastering service."
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://bhoomirecords.com/#site",
+   "url": "https://bhoomirecords.com/",
+   "name": "Bhoomi Records",
+   "publisher": {
+    "@id": "https://bhoomirecords.com/#label"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "MusicGroup",
+   "@id": "https://bhoomirecords.com/#tsoj",
+   "name": "tsoj",
+   "url": "https://open.spotify.com/artist/4TyWYvDIoU3pYVyLUehshp",
+   "sameAs": [
+    "https://open.spotify.com/artist/4TyWYvDIoU3pYVyLUehshp"
+   ],
+   "recordLabel": {
+    "@id": "https://bhoomirecords.com/#label"
+   }
+  },
+  {
+   "@type": "MusicGroup",
+   "@id": "https://bhoomirecords.com/#jorj",
+   "name": "JORJ.",
+   "url": "https://open.spotify.com/artist/2itDiy3z59T67qlYGJSIiO",
+   "sameAs": [
+    "https://open.spotify.com/artist/2itDiy3z59T67qlYGJSIiO"
+   ],
+   "recordLabel": {
+    "@id": "https://bhoomirecords.com/#label"
+   }
+  },
+  {
+   "@type": "ItemList",
+   "name": "Bhoomi Records releases",
+   "itemListOrder": "https://schema.org/ItemListOrderDescending",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@type": "MusicAlbum",
+      "name": "KARMA",
+      "albumReleaseType": "https://schema.org/SingleRelease",
+      "byArtist": {
+       "@id": "https://bhoomirecords.com/#tsoj"
+      },
+      "datePublished": "2024",
+      "url": "https://open.spotify.com/album/3Zh9PVoaiSQV8ED35t73N4",
+      "image": "https://bhoomirecords.com/covers/karma.jpg",
+      "recordLabel": {
+       "@id": "https://bhoomirecords.com/#label"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@type": "MusicAlbum",
+      "name": "low point.",
+      "albumReleaseType": "https://schema.org/SingleRelease",
+      "byArtist": {
+       "@id": "https://bhoomirecords.com/#jorj"
+      },
+      "datePublished": "2024",
+      "url": "https://open.spotify.com/album/4sDFmS3Cn1EF7LEb5tJoyy",
+      "image": "https://bhoomirecords.com/covers/low-point.jpg",
+      "recordLabel": {
+       "@id": "https://bhoomirecords.com/#label"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@type": "MusicAlbum",
+      "name": "Sapthawarnangal",
+      "albumReleaseType": "https://schema.org/SingleRelease",
+      "byArtist": {
+       "@id": "https://bhoomirecords.com/#tsoj"
+      },
+      "datePublished": "2024",
+      "url": "https://open.spotify.com/album/6rOwVxX9NofJ1gXD778jUj",
+      "image": "https://bhoomirecords.com/covers/sapthawarnangal.jpg",
+      "recordLabel": {
+       "@id": "https://bhoomirecords.com/#label"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": {
+      "@type": "MusicAlbum",
+      "name": "what’s your superpower?",
+      "albumReleaseType": "https://schema.org/SingleRelease",
+      "byArtist": {
+       "@id": "https://bhoomirecords.com/#jorj"
+      },
+      "datePublished": "2024",
+      "url": "https://open.spotify.com/album/5bVFLZ2ezZozC1zSJi6VyY",
+      "image": "https://bhoomirecords.com/covers/whats-your-superpower.jpg",
+      "recordLabel": {
+       "@id": "https://bhoomirecords.com/#label"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "item": {
+      "@type": "MusicAlbum",
+      "name": "deep for no reason.",
+      "albumReleaseType": "https://schema.org/SingleRelease",
+      "byArtist": {
+       "@id": "https://bhoomirecords.com/#jorj"
+      },
+      "datePublished": "2024",
+      "url": "https://open.spotify.com/album/0GvWejUCdr8zjUoo8A0GDB",
+      "image": "https://bhoomirecords.com/covers/deep-for-no-reason.jpg",
+      "recordLabel": {
+       "@id": "https://bhoomirecords.com/#label"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "item": {
+      "@type": "MusicAlbum",
+      "name": "It will be Born",
+      "albumReleaseType": "https://schema.org/AlbumRelease",
+      "byArtist": {
+       "@id": "https://bhoomirecords.com/#tsoj"
+      },
+      "datePublished": "2024",
+      "url": "https://open.spotify.com/album/5Ewq6ETvD4jmVnw9Sz4rvo",
+      "image": "https://bhoomirecords.com/covers/it-will-be-born.jpg",
+      "recordLabel": {
+       "@id": "https://bhoomirecords.com/#label"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "item": {
+      "@type": "MusicAlbum",
+      "name": "mile end",
+      "albumReleaseType": "https://schema.org/SingleRelease",
+      "byArtist": {
+       "@id": "https://bhoomirecords.com/#jorj"
+      },
+      "datePublished": "2024",
+      "url": "https://open.spotify.com/album/6Cer9W8MFeCcYnIWVC9kRF",
+      "image": "https://bhoomirecords.com/covers/mile-end.jpg",
+      "recordLabel": {
+       "@id": "https://bhoomirecords.com/#label"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
+     "item": {
+      "@type": "MusicAlbum",
+      "name": "McLovin",
+      "albumReleaseType": "https://schema.org/SingleRelease",
+      "byArtist": {
+       "@id": "https://bhoomirecords.com/#jorj"
+      },
+      "datePublished": "2024",
+      "url": "https://open.spotify.com/album/65ejJUXwCAUHQP6Bk0mGsn",
+      "image": "https://bhoomirecords.com/covers/mclovin.jpg",
+      "recordLabel": {
+       "@id": "https://bhoomirecords.com/#label"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 9,
+     "item": {
+      "@type": "MusicAlbum",
+      "name": "Kalabog",
+      "albumReleaseType": "https://schema.org/SingleRelease",
+      "byArtist": {
+       "@id": "https://bhoomirecords.com/#tsoj"
+      },
+      "datePublished": "2024",
+      "url": "https://open.spotify.com/album/30kWqxaTZpkrwm6IGhPKdF",
+      "image": "https://bhoomirecords.com/covers/kalabog.jpg",
+      "recordLabel": {
+       "@id": "https://bhoomirecords.com/#label"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 10,
+     "item": {
+      "@type": "MusicAlbum",
+      "name": "Playful God",
+      "albumReleaseType": "https://schema.org/SingleRelease",
+      "byArtist": {
+       "@id": "https://bhoomirecords.com/#tsoj"
+      },
+      "datePublished": "2023",
+      "url": "https://open.spotify.com/album/6UfH4wppfmipjQJvvZuD6h",
+      "image": "https://bhoomirecords.com/covers/playful-god.jpg",
+      "recordLabel": {
+       "@id": "https://bhoomirecords.com/#label"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Instrument+Sans:wght@400;500&family=Fragment+Mono&display=swap" rel="stylesheet"/>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css"/>
 <link rel="stylesheet" href="site.css"/>
-<script>
-document.documentElement.classList.add('js');
-setTimeout(() => { if (!window.gsap) document.documentElement.classList.remove('js'); }, 2500);
-</script>
 </head>
 <body>
-
 <nav class="nav" aria-label="Main">
-  <div class="container">
-    <a class="wordmark" href="#top" aria-label="Bhoomi Records, home"><svg class="mark" viewBox="0 0 48 32" aria-hidden="true"><rect class="mark-line" y="8" width="48" height="4" fill="currentColor"/><circle class="mark-seed" cx="24" cy="23" r="6" fill="var(--color-accent)"/></svg>Bhoomi<span class="wm-tail"> Records</span></a>
-    <ul class="nav-links">
-      <li><a href="#artists">Artists</a></li>
-      <li><a href="#releases">Releases</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <details class="menu">
-      <summary>Menu</summary>
-      <ul>
-        <li><a href="#artists">Artists</a></li>
-        <li><a href="#releases">Releases</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </details>
-    <a class="btn btn--secondary" href="/mixing">Order mixing</a>
-  </div>
+<div class="container">
+<a class="wordmark" href="#top" aria-label="Bhoomi Records, home"><svg class="mark" viewBox="0 0 48 32" aria-hidden="true"><rect class="mark-line" y="8" width="48" height="4" fill="currentColor"/><circle class="mark-seed" cx="24" cy="23" r="6" fill="var(--color-accent)"/></svg>Bhoomi<span class="wm-tail"> Records</span></a>
+<ul class="nav-links">
+<li><a href="#releases">Releases</a></li>
+<li><a href="#artists">Artists</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+<details class="menu">
+<summary>Menu</summary>
+<ul>
+<li><a href="#releases">Releases</a></li>
+<li><a href="#artists">Artists</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</details>
+<a class="btn btn--secondary" href="/mixing">Order mixing</a>
+</div>
 </nav>
 
 <main id="top">
+<section id="field" class="plate" aria-label="Bhoomi Records and every release so far">
+<div class="field-pin">
+<canvas class="field-sand" aria-hidden="true"></canvas>
+<p class="readout" aria-hidden="true"><span>plate mode</span> <span class="num" data-mode>1 : 4</span></p>
 
-<header class="hero">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <h1>Music that grew from the ground up.</h1>
-      <p class="lead">An independent record label for artists who fit no box.</p>
-      <div class="hero-actions">
-        <a href="#artists" class="btn btn--secondary">Our artists</a>
-        <a href="#contact" class="link">Get in touch</a>
-      </div>
-      <figure class="feature">
-        <iframe class="player" title="Play It will be Born by tsoj on Spotify" src="https://open.spotify.com/embed/album/5Ewq6ETvD4jmVnw9Sz4rvo?utm_source=generator&amp;theme=0" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-        <figcaption>Featured track: <cite>It will be Born</cite> by tsoj</figcaption>
-      </figure>
-    </div>
-    <div class="earth">
-      <canvas role="img" aria-label="A round earth cut into soil layers, slowly breathing"></canvas>
-      <button type="button" class="earth-toggle" aria-pressed="false">Pause</button>
-    </div>
-  </div>
+<header class="hero container" data-beat="hero">
+<h1>Music that grew from the ground up.</h1>
+<div class="hero-foot">
+<p class="lead">An independent record label for artists who fit no box. Sound arranges sand: move through it, and it moves.</p>
+<div class="hero-actions">
+<a href="#releases" class="btn btn--primary">Hear every release</a>
+<a href="#contact" class="link">Get in touch</a>
+</div>
+</div>
 </header>
 
-<section id="artists" class="artists">
-  <div class="container">
-    <h2>The voices of Bhoomi</h2>
-    <ol class="roster">
-      <li class="artist">
-        <h3 class="artist-name">tsoj</h3>
-        <div class="artist-body">
-          <p>The Sound of Joy, folded into four letters. tsoj makes music that feels ancient and alien at once: old melodies and earthy rhythm sent somewhere new, with collaborators like J’mymah and Shaamz. Five records since Playful God in 2023. Start with It will be Born.</p>
-          <a class="link" href="https://open.spotify.com/artist/4TyWYvDIoU3pYVyLUehshp" target="_blank" rel="noopener">tsoj on Spotify</a>
-        </div>
-      </li>
-      <li class="artist">
-        <h3 class="artist-name">JORJ.</h3>
-        <div class="artist-body">
-          <p>JORJ. writes from the inside out, keeping raw feeling close and the production quiet around it. After five solo singles in 2024, he has moved deep into hip-hop, collaborating with a growing circle of artists.</p>
-          <ul class="credits" aria-label="Recent collaborations">
-            <li><a href="https://open.spotify.com/album/3zIXhidzXnGGhIYSGx95xD" target="_blank" rel="noopener"><span class="c-title">KINGMOVES</span><span class="c-with">with STIC</span><span class="c-year">2026</span></a></li>
-            <li><a href="https://open.spotify.com/album/0hXb4L6F69J6T1qUSeWhKj" target="_blank" rel="noopener"><span class="c-title">Daridryam</span><span class="c-with">with YBS, SPARKSKIII and arvkn</span><span class="c-year">2026</span></a></li>
-            <li><a href="https://open.spotify.com/album/2jjG5lnELgQZs8Jjb7ixBW" target="_blank" rel="noopener"><span class="c-title">CONCRETE KILLERS</span><span class="c-with">with MC Mushti</span><span class="c-year">2026</span></a></li>
-          </ul>
-          <a class="link" href="https://open.spotify.com/artist/2itDiy3z59T67qlYGJSIiO" target="_blank" rel="noopener">JORJ. on Spotify</a>
-        </div>
-      </li>
-      <li class="artist artist--next">
-        <h3 class="artist-name">Artist to be announced</h3>
-        <div class="artist-body">
-          <p>The label is listening. If the sound is right, the earth will know. More soon.</p>
-        </div>
-      </li>
-    </ol>
-  </div>
+<div id="releases" class="releases container" data-beat="releases">
+<div class="rel-head">
+<h2>Every release so far</h2>
+<p class="lead">Each one settles the sand into a pattern of its own. Newest first; scroll to move through them. Every cover opens on Spotify.</p>
+<p class="rel-year num" aria-hidden="true" data-year>2024</p>
+</div>
+<ol class="rel-list">
+<li data-type="single" data-year="2024"><a href="https://open.spotify.com/album/3Zh9PVoaiSQV8ED35t73N4" target="_blank" rel="noopener"><img src="covers/karma.jpg" alt="KARMA by tsoj, cover art" width="640" height="640" loading="lazy"/><span class="r-title">KARMA</span><span class="r-meta">tsoj</span><span class="r-meta">Single, 2024</span></a></li>
+<li data-type="single" data-year="2024"><a href="https://open.spotify.com/album/4sDFmS3Cn1EF7LEb5tJoyy" target="_blank" rel="noopener"><img src="covers/low-point.jpg" alt="low point. by JORJ., cover art" width="640" height="640" loading="lazy"/><span class="r-title">low point.</span><span class="r-meta">JORJ.</span><span class="r-meta">Single, 2024</span></a></li>
+<li data-type="single" data-year="2024"><a href="https://open.spotify.com/album/6rOwVxX9NofJ1gXD778jUj" target="_blank" rel="noopener"><img src="covers/sapthawarnangal.jpg" alt="Sapthawarnangal by tsoj, cover art" width="640" height="640" loading="lazy"/><span class="r-title">Sapthawarnangal</span><span class="r-meta">tsoj</span><span class="r-meta">Single, 2024</span></a></li>
+<li data-type="single" data-year="2024"><a href="https://open.spotify.com/album/5bVFLZ2ezZozC1zSJi6VyY" target="_blank" rel="noopener"><img src="covers/whats-your-superpower.jpg" alt="what’s your superpower? by JORJ., cover art" width="640" height="640" loading="lazy"/><span class="r-title">what’s your superpower?</span><span class="r-meta">JORJ.</span><span class="r-meta">Single, 2024</span></a></li>
+<li data-type="single" data-year="2024"><a href="https://open.spotify.com/album/0GvWejUCdr8zjUoo8A0GDB" target="_blank" rel="noopener"><img src="covers/deep-for-no-reason.jpg" alt="deep for no reason. by JORJ., cover art" width="640" height="640" loading="lazy"/><span class="r-title">deep for no reason.</span><span class="r-meta">JORJ.</span><span class="r-meta">Single, 2024</span></a></li>
+<li data-type="album" data-year="2024"><a href="https://open.spotify.com/album/5Ewq6ETvD4jmVnw9Sz4rvo" target="_blank" rel="noopener"><img src="covers/it-will-be-born.jpg" alt="It will be Born by tsoj, cover art" width="640" height="640" loading="lazy"/><span class="r-title">It will be Born</span><span class="r-meta">tsoj</span><span class="r-meta">Album, 2024</span></a></li>
+<li data-type="single" data-year="2024"><a href="https://open.spotify.com/album/6Cer9W8MFeCcYnIWVC9kRF" target="_blank" rel="noopener"><img src="covers/mile-end.jpg" alt="mile end by JORJ., cover art" width="640" height="640" loading="lazy"/><span class="r-title">mile end</span><span class="r-meta">JORJ.</span><span class="r-meta">Single, 2024</span></a></li>
+<li data-type="single" data-year="2024"><a href="https://open.spotify.com/album/65ejJUXwCAUHQP6Bk0mGsn" target="_blank" rel="noopener"><img src="covers/mclovin.jpg" alt="McLovin by JORJ., cover art" width="640" height="640" loading="lazy"/><span class="r-title">McLovin</span><span class="r-meta">JORJ.</span><span class="r-meta">Single, 2024</span></a></li>
+<li data-type="single" data-year="2024"><a href="https://open.spotify.com/album/30kWqxaTZpkrwm6IGhPKdF" target="_blank" rel="noopener"><img src="covers/kalabog.jpg" alt="Kalabog by tsoj, cover art" width="640" height="640" loading="lazy"/><span class="r-title">Kalabog</span><span class="r-meta">tsoj</span><span class="r-meta">Single, 2024</span></a></li>
+<li data-type="single" data-year="2023"><a href="https://open.spotify.com/album/6UfH4wppfmipjQJvvZuD6h" target="_blank" rel="noopener"><img src="covers/playful-god.jpg" alt="Playful God by tsoj, cover art" width="640" height="640" loading="lazy"/><span class="r-title">Playful God</span><span class="r-meta">tsoj</span><span class="r-meta">Single, 2023</span></a></li>
+</ol>
+</div>
+</div>
 </section>
 
-<section id="releases" class="releases">
-  <div class="container releases-head">
-    <h2>Every release so far</h2>
-    <p class="lead">Newest first. Each one opens on Spotify.</p>
-  </div>
-  <ul class="rail" tabindex="0" aria-label="Releases, scroll sideways for more">
-    <li><a href="https://open.spotify.com/album/3Zh9PVoaiSQV8ED35t73N4" target="_blank" rel="noopener"><img src="covers/karma.jpg" alt="" width="640" height="640" loading="lazy"/><span class="r-title">KARMA</span><span class="r-meta">tsoj</span><span class="r-meta">Single, 2024</span></a></li>
-    <li><a href="https://open.spotify.com/album/4sDFmS3Cn1EF7LEb5tJoyy" target="_blank" rel="noopener"><img src="covers/low-point.jpg" alt="" width="640" height="640" loading="lazy"/><span class="r-title">low point.</span><span class="r-meta">JORJ.</span><span class="r-meta">Single, 2024</span></a></li>
-    <li><a href="https://open.spotify.com/album/6rOwVxX9NofJ1gXD778jUj" target="_blank" rel="noopener"><img src="covers/sapthawarnangal.jpg" alt="" width="640" height="640" loading="lazy"/><span class="r-title">Sapthawarnangal</span><span class="r-meta">tsoj</span><span class="r-meta">Single, 2024</span></a></li>
-    <li><a href="https://open.spotify.com/album/5bVFLZ2ezZozC1zSJi6VyY" target="_blank" rel="noopener"><img src="covers/whats-your-superpower.jpg" alt="" width="640" height="640" loading="lazy"/><span class="r-title">what’s your superpower?</span><span class="r-meta">JORJ.</span><span class="r-meta">Single, 2024</span></a></li>
-    <li><a href="https://open.spotify.com/album/0GvWejUCdr8zjUoo8A0GDB" target="_blank" rel="noopener"><img src="covers/deep-for-no-reason.jpg" alt="" width="640" height="640" loading="lazy"/><span class="r-title">deep for no reason.</span><span class="r-meta">JORJ.</span><span class="r-meta">Single, 2024</span></a></li>
-    <li><a href="https://open.spotify.com/album/5Ewq6ETvD4jmVnw9Sz4rvo" target="_blank" rel="noopener"><img src="covers/it-will-be-born.jpg" alt="" width="640" height="640" loading="lazy"/><span class="r-title">It will be Born</span><span class="r-meta">tsoj</span><span class="r-meta">Album, 2024</span></a></li>
-    <li><a href="https://open.spotify.com/album/6Cer9W8MFeCcYnIWVC9kRF" target="_blank" rel="noopener"><img src="covers/mile-end.jpg" alt="" width="640" height="640" loading="lazy"/><span class="r-title">mile end</span><span class="r-meta">JORJ.</span><span class="r-meta">Single, 2024</span></a></li>
-    <li><a href="https://open.spotify.com/album/65ejJUXwCAUHQP6Bk0mGsn" target="_blank" rel="noopener"><img src="covers/mclovin.jpg" alt="" width="640" height="640" loading="lazy"/><span class="r-title">McLovin</span><span class="r-meta">JORJ.</span><span class="r-meta">Single, 2024</span></a></li>
-    <li><a href="https://open.spotify.com/album/30kWqxaTZpkrwm6IGhPKdF" target="_blank" rel="noopener"><img src="covers/kalabog.jpg" alt="" width="640" height="640" loading="lazy"/><span class="r-title">Kalabog</span><span class="r-meta">tsoj</span><span class="r-meta">Single, 2024</span></a></li>
-    <li><a href="https://open.spotify.com/album/6UfH4wppfmipjQJvvZuD6h" target="_blank" rel="noopener"><img src="covers/playful-god.jpg" alt="" width="640" height="640" loading="lazy"/><span class="r-title">Playful God</span><span class="r-meta">tsoj</span><span class="r-meta">Single, 2023</span></a></li>
-    <li class="rail-next"><span class="r-title">Next release</span><span class="r-meta">Coming soon</span></li>
-  </ul>
+<section id="artists" class="artists">
+<div class="container">
+<h2 data-reveal>The voices of Bhoomi</h2>
+<ol class="roster">
+<li class="artist" data-reveal>
+<h3 class="artist-name">tsoj</h3>
+<div class="artist-body">
+<p>The Sound of Joy, folded into four letters. tsoj makes music that feels ancient and alien at once: old melodies and earthy rhythm sent somewhere new, with collaborators like J’mymah and Shaamz. Five records since Playful God in 2023. Start with It will be Born.</p>
+<a class="link" href="https://open.spotify.com/artist/4TyWYvDIoU3pYVyLUehshp" target="_blank" rel="noopener">tsoj on Spotify</a>
+</div>
+</li>
+<li class="artist" data-reveal>
+<h3 class="artist-name">JORJ.</h3>
+<div class="artist-body">
+<p>JORJ. writes from the inside out, keeping raw feeling close and the production quiet around it. After five solo singles in 2024, he has moved deep into hip-hop, collaborating with a growing circle of artists.</p>
+<ul class="credits" aria-label="Recent collaborations">
+<li><a href="https://open.spotify.com/album/3zIXhidzXnGGhIYSGx95xD" target="_blank" rel="noopener"><span class="c-title">KINGMOVES</span><span class="c-with">with STIC</span><span class="c-year">2026</span></a></li>
+<li><a href="https://open.spotify.com/album/0hXb4L6F69J6T1qUSeWhKj" target="_blank" rel="noopener"><span class="c-title">Daridryam</span><span class="c-with">with YBS, SPARKSKIII and arvkn</span><span class="c-year">2026</span></a></li>
+<li><a href="https://open.spotify.com/album/2jjG5lnELgQZs8Jjb7ixBW" target="_blank" rel="noopener"><span class="c-title">CONCRETE KILLERS</span><span class="c-with">with MC Mushti</span><span class="c-year">2026</span></a></li>
+</ul>
+<a class="link" href="https://open.spotify.com/artist/2itDiy3z59T67qlYGJSIiO" target="_blank" rel="noopener">JORJ. on Spotify</a>
+</div>
+</li>
+<li class="artist artist--next" data-reveal>
+<h3 class="artist-name">Artist to be announced</h3>
+<div class="artist-body">
+<p>The label is listening. If the sound is right, the earth will know. More soon.</p>
+</div>
+</li>
+</ol>
+</div>
 </section>
 
 <section id="about" class="about">
-  <div class="container">
-    <h2 class="statement">Rooted in the music.</h2>
-    <div class="about-cols">
-      <p>Bhoomi is an independent record label built for artists who don’t fit neatly into any box. We believe music grows best when it’s given room to develop in the dark, unhurried, on its own terms.</p>
-      <p>We work with composers and performers who blend genres, cross languages, and refuse to make the obvious thing. Our artists range from ambient electronic to experimental folk, connected by a commitment to craft and a willingness to go somewhere unexpected.</p>
-      <p>We handle the legal, business, and creative sides so our artists can focus entirely on the work.</p>
-    </div>
-    <dl class="facts">
-      <div><dt>Established</dt><dd class="num">2025</dd></div>
-      <div><dt>Ownership</dt><dd>Independent</dd></div>
-      <div><dt>Who comes first</dt><dd>The artist</dd></div>
-      <div><dt>Genre</dt><dd>Fluid</dd></div>
-    </dl>
-  </div>
+<div class="container">
+<h2 class="statement" data-reveal>Rooted in the music.</h2>
+<div class="about-cols">
+<p data-reveal>Bhoomi is an independent record label built for artists who don’t fit neatly into any box. We believe music grows best when it’s given room to develop in the dark, unhurried, on its own terms.</p>
+<p data-reveal style="--i:1">We work with composers and performers who blend genres, cross languages, and refuse to make the obvious thing. Our artists range from ambient electronic to experimental folk, connected by a commitment to craft and a willingness to go somewhere unexpected.</p>
+<p data-reveal style="--i:2">We handle the legal, business, and creative sides so our artists can focus entirely on the work.</p>
+</div>
+<dl class="facts">
+<div data-reveal><dt>Established</dt><dd class="num">2025</dd></div>
+<div data-reveal style="--i:1"><dt>Based in</dt><dd>Kochi, Kerala</dd></div>
+<div data-reveal style="--i:2"><dt>Ownership</dt><dd>Independent</dd></div>
+<div data-reveal style="--i:3"><dt>Who comes first</dt><dd>The artist</dd></div>
+<div data-reveal style="--i:4"><dt>Genre</dt><dd>Fluid</dd></div>
+</dl>
+</div>
 </section>
 
 <section id="contact" class="contact">
-  <div class="container contact-grid">
-    <div>
-      <h2>Let’s make something.</h2>
-      <p class="contact-intro">If you’re an artist looking for management, a composer seeking representation, or a brand interested in sync licensing, we want to hear from you. Bhoomi is a small label with a long attention span. We take our time with everything.</p>
-      <dl class="details">
-        <div><dt>Email</dt><dd><a id="email-link" class="link" href="mailto:hello@bhooomirecords.com">hello@bhooomirecords.com</a></dd></div>
-        <div><dt>Spotify</dt><dd>Bhoomi Records</dd></div>
-        <div><dt>Instagram</dt><dd>@bhooomirecords</dd></div>
-      </dl>
-      <p class="contact-earth">Bhoomi means earth, in Sanskrit.</p>
-    </div>
-    <form id="contact-form" class="form">
-      <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required/></div>
-      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required/></div>
-      <div class="field"><label for="f-role">I am a</label>
-        <select id="f-role" name="role"><option value="">Select one</option><option>Artist / Composer</option><option>Manager / Label</option><option>Brand / Sync</option><option>Media / Press</option><option>Other</option></select>
-      </div>
-      <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="5" placeholder="Tell us about yourself and what you’re working on" required></textarea></div>
-      <div class="form-foot">
-        <button type="submit" class="btn btn--primary">Send message</button>
-        <p class="form-note">Opens your email app with the message written in.</p>
-      </div>
-    </form>
-  </div>
+<div class="container contact-grid">
+<div data-reveal>
+<h2>Let’s make something.</h2>
+<p class="contact-intro">If you’re an artist looking for management, a composer seeking representation, or a brand interested in sync licensing, we want to hear from you. Bhoomi is a small label with a long attention span. We take our time with everything.</p>
+<dl class="details">
+<div><dt>Email</dt><dd><a id="email-link" class="link" href="mailto:hello@bhoomirecords.com">hello@bhoomirecords.com</a></dd></div>
+<div><dt>Spotify</dt><dd>Bhoomi Records</dd></div>
+<div><dt>Instagram</dt><dd><a class="link" href="https://www.instagram.com/bhoomirecords/" target="_blank" rel="noopener">@bhoomirecords</a></dd></div>
+<div><dt>Mixing</dt><dd><a class="link" href="/mixing">Send us your stems</a></dd></div>
+</dl>
+<p class="contact-earth">Bhoomi means earth, in Sanskrit. The sand on this site is arranged by simulated sound: grains are thrown about where a vibrating plate shakes, and come to rest where it is still.</p>
+</div>
+<form id="contact-form" class="form" data-reveal style="--i:1">
+<div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required/></div>
+<div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required/></div>
+<div class="field"><label for="f-role">I am a</label>
+<select id="f-role" name="role"><option value="">Select one</option><option>Artist / Composer</option><option>Manager / Label</option><option>Brand / Sync</option><option>Media / Press</option><option>Other</option></select>
+</div>
+<div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="5" placeholder="Tell us about yourself and what you’re working on" required></textarea></div>
+<div class="form-foot">
+<button type="submit" class="btn btn--primary">Send message</button>
+<p class="form-note">Opens your email app with the message written in.</p>
+</div>
+</form>
+</div>
 </section>
-
 </main>
 
 <footer class="footer">
-  <div class="container">
-    <p class="mast"><svg class="mark" viewBox="0 0 48 32" aria-hidden="true"><rect class="mark-line" y="8" width="48" height="4" fill="currentColor"/><circle class="mark-seed" cx="24" cy="23" r="6" fill="var(--color-accent)"/></svg>Bhoomi Records</p>
-    <div class="footer-row">
-      <ul class="footer-links">
-        <li><a href="#artists">Artists</a></li>
-        <li><a href="#releases">Releases</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="/mixing">Mixing</a></li>
-      </ul>
-      <p class="footer-legal">© 2025 Bhoomi Records</p>
-    </div>
-  </div>
+<div class="container">
+<p class="mast"><svg class="mark" viewBox="0 0 48 32" aria-hidden="true"><rect class="mark-line" y="8" width="48" height="4" fill="currentColor"/><circle class="mark-seed" cx="24" cy="23" r="6" fill="var(--color-accent)"/></svg>Bhoomi Records</p>
+<div class="footer-row">
+<ul class="footer-links">
+<li><a href="#releases">Releases</a></li>
+<li><a href="#artists">Artists</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#contact">Contact</a></li>
+<li><a href="/mixing">Mixing</a></li>
+</ul>
+<p class="footer-legal">© 2025 Bhoomi Records</p>
+</div>
+</div>
 </footer>
 
 <script>
@@ -188,10 +438,8 @@ document.getElementById('contact-form').addEventListener('submit', e => {
   location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 });
 </script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js" defer></script>
+<script src="sand.js" defer></script>
 <script src="motion.js" defer></script>
-<script src="earth.js" defer></script>
 </body>
 </html>

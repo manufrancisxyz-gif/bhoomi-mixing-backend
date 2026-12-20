@@ -1,546 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Order Mixing - Bhoomi Records</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Fragment Mono', 'Courier New', monospace;
-            background: #0a0e0b;
-            color: #e8e8e8;
-            line-height: 1.6;
-        }
-
-        header {
-            background: #0a0e0b;
-            padding: 20px 0;
-            border-bottom: 1px solid #2a3a2a;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .header-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 24px;
-            font-weight: 800;
-            letter-spacing: 2px;
-        }
-
-        .logo-accent {
-            color: #CEF23C;
-        }
-
-        .nav {
-            display: flex;
-            gap: 30px;
-            align-items: center;
-        }
-
-        .nav a {
-            text-decoration: none;
-            color: #e8e8e8;
-            font-size: 12px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            transition: color 0.3s;
-        }
-
-        .nav a:hover {
-            color: #CEF23C;
-        }
-
-        .back-link {
-            display: inline-block;
-            margin: 20px 0;
-            padding: 10px 20px;
-            background: #2a3a2a;
-            color: #CEF23C;
-            text-decoration: none;
-            font-size: 12px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .back-link:hover {
-            background: #3a4a3a;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 60px 20px;
-        }
-
-        h1 {
-            font-family: 'Syne', sans-serif;
-            font-size: clamp(40px, 8vw, 56px);
-            font-weight: 800;
-            margin-bottom: 16px;
-            letter-spacing: -1px;
-            background: linear-gradient(135deg, #e8e8e8 0%, #CEF23C 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .subtitle {
-            font-size: 16px;
-            color: #999;
-            margin-bottom: 60px;
-            font-style: italic;
-            max-width: 600px;
-            line-height: 1.8;
-        }
-
-        .specs {
-            background: #0f1510;
-            border: 1px solid #2a3a2a;
-            padding: 30px;
-            margin-bottom: 40px;
-            border-radius: 4px;
-        }
-
-        .specs h3 {
-            font-family: 'Syne', sans-serif;
-            font-size: 16px;
-            margin-bottom: 15px;
-            color: #CEF23C;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .specs-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            font-size: 13px;
-        }
-
-        .spec-item {
-            padding: 10px 0;
-            border-bottom: 1px solid #2a3a2a;
-        }
-
-        .spec-item:last-child {
-            border-bottom: none;
-        }
-
-        .spec-label {
-            color: #999;
-            text-transform: uppercase;
-            font-size: 11px;
-            letter-spacing: 0.5px;
-            margin-bottom: 5px;
-        }
-
-        .spec-value {
-            color: #e8e8e8;
-            font-weight: bold;
-        }
-
-        form {
-            background: linear-gradient(135deg, #0f1510 0%, #0a0e0b 100%);
-            border: 1px solid #2a3a2a;
-            padding: 48px;
-            border-radius: 8px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-        }
-
-        .form-group {
-            margin-bottom: 32px;
-        }
-
-        label {
-            display: block;
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-bottom: 12px;
-            color: #CEF23C;
-            font-weight: 600;
-        }
-
-        input[type="email"],
-        input[type="text"],
-        input[type="number"],
-        select,
-        textarea {
-            width: 100%;
-            padding: 14px 16px;
-            background: #0a0e0b;
-            border: 1px solid #2a3a2a;
-            color: #e8e8e8;
-            font-family: 'Fragment Mono', monospace;
-            font-size: 13px;
-            border-radius: 6px;
-            transition: all 0.3s ease;
-        }
-
-        input[type="email"]:focus,
-        input[type="text"]:focus,
-        input[type="number"]:focus,
-        select:focus,
-        textarea:focus {
-            outline: none;
-            border-color: #CEF23C;
-            background: #0f1510;
-            box-shadow: 0 0 12px rgba(206, 242, 60, 0.2);
-        }
-
-        textarea {
-            resize: vertical;
-            min-height: 120px;
-            font-family: 'Fragment Mono', monospace;
-        }
-
-        .file-upload {
-            position: relative;
-            margin-bottom: 25px;
-        }
-
-        .file-label {
-            display: block;
-            padding: 40px 20px;
-            background: #0a0e0b;
-            border: 2px dashed #2a3a2a;
-            text-align: center;
-            cursor: pointer;
-            border-radius: 4px;
-            transition: all 0.3s;
-        }
-
-        .file-label:hover {
-            border-color: #CEF23C;
-            background: #0f1510;
-        }
-
-        .file-label.has-file {
-            border-color: #CEF23C;
-            background: #0f1510;
-        }
-
-        .file-label p {
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #999;
-            margin: 0;
-        }
-
-        .file-name {
-            color: #CEF23C;
-            font-weight: bold;
-            margin-top: 10px;
-        }
-
-        input[type="file"] {
-            display: none;
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        .form-row.full {
-            grid-template-columns: 1fr;
-        }
-
-        button {
-            background: linear-gradient(135deg, #CEF23C 0%, #b8e040 100%);
-            color: #0a0e0b;
-            padding: 16px 40px;
-            border: none;
-            font-family: 'Syne', sans-serif;
-            font-size: 12px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            cursor: pointer;
-            border-radius: 6px;
-            transition: all 0.3s ease;
-            box-shadow: 0 8px 24px rgba(206, 242, 60, 0.2);
-        }
-
-        button:hover {
-            background: linear-gradient(135deg, #fff 0%, #CEF23C 100%);
-            transform: translateY(-2px);
-            box-shadow: 0 12px 32px rgba(206, 242, 60, 0.3);
-        }
-
-        button:disabled {
-            background: #666;
-            cursor: not-allowed;
-            transform: none;
-            box-shadow: none;
-        }
-
-        .success-message {
-            display: none;
-            background: #0f1510;
-            border: 1px solid #CEF23C;
-            padding: 30px;
-            margin-bottom: 30px;
-            border-radius: 4px;
-            text-align: center;
-        }
-
-        .success-message.show {
-            display: block;
-        }
-
-        .success-message h3 {
-            font-family: 'Syne', sans-serif;
-            color: #CEF23C;
-            font-size: 24px;
-            margin-bottom: 10px;
-        }
-
-        .error-message {
-            color: #ff6b6b;
-            font-size: 12px;
-            margin-top: 10px;
-        }
-
-        .progress-container {
-            display: none;
-            margin-bottom: 30px;
-            padding: 20px;
-            background: #0f1510;
-            border: 1px solid #2a3a2a;
-            border-radius: 6px;
-        }
-
-        .progress-container.show {
-            display: block;
-        }
-
-        .progress-bar {
-            width: 100%;
-            height: 8px;
-            background: #2a3a2a;
-            border-radius: 4px;
-            overflow: hidden;
-            margin-bottom: 15px;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: #CEF23C;
-            width: 0%;
-            transition: width 0.2s ease;
-        }
-
-        .progress-info {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-            font-size: 12px;
-        }
-
-        .progress-stat {
-            background: #0a0e0b;
-            padding: 10px;
-            border-radius: 4px;
-            border: 1px solid #2a3a2a;
-        }
-
-        .progress-stat-label {
-            color: #999;
-            text-transform: uppercase;
-            font-size: 10px;
-            letter-spacing: 0.5px;
-            margin-bottom: 5px;
-        }
-
-        .progress-stat-value {
-            color: #CEF23C;
-            font-weight: bold;
-            font-size: 13px;
-        }
-
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 32px;
-            }
-
-            .form-row {
-                grid-template-columns: 1fr;
-            }
-
-            .nav {
-                display: none;
-            }
-        }
-    </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Online mixing and mastering | Bhoomi Records</title>
+<meta name="description" content="Send your stems to Bhoomi Records for mixing and mastering. Review the mix on a private waveform page with timed notes, then download the final track."/>
+<link rel="canonical" href="https://bhoomirecords.com/mixing"/>
+<meta name="theme-color" content="#121009"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Bhoomi Records"/>
+<meta property="og:title" content="Send us your stems: mixing at Bhoomi Records"/>
+<meta property="og:description" content="Upload your stems, review the mix with notes pinned to the waveform, download the final file."/>
+<meta property="og:url" content="https://bhoomirecords.com/mixing"/>
+<meta property="og:image" content="https://bhoomirecords.com/og.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":"Mixing and mastering","serviceType":"Audio mixing and mastering","url":"https://bhoomirecords.com/mixing","provider":{"@type":"Organization","@id":"https://bhoomirecords.com/#label","name":"Bhoomi Records","url":"https://bhoomirecords.com/","address":{"@type":"PostalAddress","addressLocality":"Kochi","addressRegion":"Kerala","addressCountry":"IN"}},"areaServed":"Worldwide"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Instrument+Sans:wght@400;500&family=Fragment+Mono&display=swap" rel="stylesheet"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="stylesheet" href="/site.css"/>
 </head>
 <body>
-    <header>
-        <div class="header-content">
-            <div class="logo">
-                <a href="/" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 20px;">
-                    <!-- Bhoomi Logo SVG -->
-                    <svg width="50" height="50" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;">
-                        <defs>
-                            <style>
-                                @keyframes spin-orbit {
-                                    from { transform: rotate(0deg); }
-                                    to { transform: rotate(360deg); }
-                                }
-                                @keyframes spin-petal {
-                                    from { transform: rotate(0deg); }
-                                    to { transform: rotate(-360deg); }
-                                }
-                                .orbit-ring {
-                                    animation: spin-orbit 25s linear infinite;
-                                    transform-origin: 50px 50px;
-                                }
-                                .petal-ring {
-                                    animation: spin-petal 35s linear infinite;
-                                    transform-origin: 50px 50px;
-                                }
-                            </style>
-                        </defs>
-                        <!-- Orbiting dots (outer ring) -->
-                        <g class="orbit-ring">
-                            <circle cx="50" cy="12" r="3.5" fill="#CEF23C" opacity="0.8"/>
-                            <circle cx="88" cy="50" r="3.5" fill="#CEF23C" opacity="0.8"/>
-                            <circle cx="50" cy="88" r="3.5" fill="#CEF23C" opacity="0.8"/>
-                            <circle cx="12" cy="50" r="3.5" fill="#CEF23C" opacity="0.8"/>
-                        </g>
-                        <!-- Center B -->
-                        <text x="50" y="58" font-family="'Syne', sans-serif" font-size="36" font-weight="800" fill="#CEF23C" text-anchor="middle" dominant-baseline="middle">B</text>
-                    </svg>
-                    <div style="display: flex; flex-direction: column; gap: 2px;">
-                        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 16px; font-weight: 900; letter-spacing: 0.5px; line-height: 1;">BHOOMI</div>
-                        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 16px; font-weight: 900; letter-spacing: 0.5px; line-height: 1;">RECORDS</div>
-                    </div>
-                </a>
-            </div>
-            <nav class="nav">
-                <a href="/">← Back to Label</a>
-            </nav>
-        </div>
-    </header>
+<nav class="nav" aria-label="Main">
+<div class="container">
+<a class="wordmark" href="/" aria-label="Bhoomi Records, home"><svg class="mark" viewBox="0 0 48 32" aria-hidden="true"><rect class="mark-line" y="8" width="48" height="4" fill="currentColor"/><circle class="mark-seed" cx="24" cy="23" r="6" fill="var(--color-accent)"/></svg>Bhoomi<span class="wm-tail"> Records</span></a>
+<ul class="nav-links">
+<li><a href="/#releases">Releases</a></li>
+<li><a href="/#artists">Artists</a></li>
+<li><a href="/#about">About</a></li>
+<li><a href="/#contact">Contact</a></li>
+</ul>
+<details class="menu">
+<summary>Menu</summary>
+<ul>
+<li><a href="/#releases">Releases</a></li>
+<li><a href="/#artists">Artists</a></li>
+<li><a href="/#about">About</a></li>
+<li><a href="/#contact">Contact</a></li>
+</ul>
+</details>
+<a class="btn btn--secondary" href="/#contact">Contact</a>
+</div>
+</nav>
+<main>
+<header class="app-head">
+<div class="container">
+<h1>Send us your stems.</h1>
+<p class="lead">Mixing, mastering, or both. Upload your files here and you get a private review link back, where you can play the mix and leave a comment at any second of it.</p>
+</div>
+<canvas class="sand sand--strip" data-mode="3,7" aria-hidden="true"></canvas>
+</header>
 
-    <div class="container">
-        <a href="/" class="back-link">← Back to Bhoomi Records</a>
+<div class="container app-body">
+<ol class="steps">
+<li><h2>Upload</h2><p>Stems as a ZIP, a folder, or loose audio files. You need the access code we gave you.</p></li>
+<li><h2>We mix</h2><p>We read your notes and listen to the session before we touch a fader.</p></li>
+<li><h2>Review</h2><p>You get a private page with the track’s waveform. Click any moment to leave a comment there.</p></li>
+<li><h2>Download</h2><p>When it’s right, the code we send you unlocks the final file.</p></li>
+</ol>
 
-        <h1>Submit for Mixing</h1>
-        <p class="subtitle">Your music deserves to be heard the way you intended.</p>
+<div>
+<div id="success-message" class="notice" role="status">
+<h2>Submission received</h2>
+<p>Your stems are uploaded. We’ll review your project and get back to you soon.</p>
+</div>
 
-        <div id="success-message" class="success-message">
-            <h3>Submission Received</h3>
-            <p>Your stems have been uploaded successfully. I'll review your project and get back to you soon.</p>
-        </div>
+<form id="mixing-form" class="form">
+<div class="form-row">
+<div class="field">
+<label for="access-code">Access code</label>
+<input type="password" id="access-code" name="access_code" autocomplete="off" required>
+<p class="field-error" id="code-error" style="display: none;">That access code is not right.</p>
+</div>
+<div class="field">
+<label for="service">Service</label>
+<select id="service" name="service" required>
+<option value="">Select one</option>
+<option value="mixing">Mixing only</option>
+<option value="mastering">Mastering only</option>
+<option value="both">Mixing and mastering</option>
+</select>
+</div>
+</div>
+<div class="form-row">
+<div class="field"><label for="email">Your email</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+<div class="field"><label for="artist">Artist or project name</label><input type="text" id="artist" name="artist" required></div>
+</div>
+<div class="form-row">
+<div class="field"><label for="song-title">Song title</label><input type="text" id="song-title" name="song_title" required></div>
+<div class="field"><label for="bpm">BPM <span class="field-hint">(optional)</span></label><input type="number" id="bpm" name="bpm" min="40" max="300" inputmode="numeric"></div>
+</div>
+<div class="field">
+<label for="notes">Notes for the mix <span class="field-hint">(optional)</span></label>
+<textarea id="notes" name="notes" rows="5" placeholder="References, what you love about the rough mix, what bothers you"></textarea>
+</div>
 
-        <form id="mixing-form">
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="access-code">Access Code *</label>
-                    <input type="password" id="access-code" name="access_code" required>
-                    <div class="error-message" id="code-error" style="display: none;">Invalid access code</div>
-                </div>
-                <div class="form-group" style="visibility: hidden;">
-                    <label>&nbsp;</label>
-                    <input type="text" style="visibility: hidden;">
-                </div>
-            </div>
+<div class="field">
+<span class="field-hint">Files</span>
+<label for="file" class="drop" id="file-label">
+<strong>Drop your files or folder here, or click to choose</strong>
+<span class="field-hint">ZIP, WAV, AIFF, FLAC, MP3, M4A or OGG. Folder upload works in Chrome, Firefox and Edge.</span>
+<span class="file-name" id="file-name"></span>
+</label>
+<input type="file" id="file" name="file" accept=".zip,.mp3,.wav,.flac,.m4a,.aiff,.ogg" multiple required class="visually-hidden">
+</div>
 
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="email">Your Email *</label>
-                    <input type="email" id="email" name="email" required>
-                </div>
-                <div class="form-group">
-                    <label for="service">Service Type *</label>
-                    <select id="service" name="service" required>
-                        <option value="">Select service</option>
-                        <option value="mixing">Mixing Only</option>
-                        <option value="mastering">Mastering Only</option>
-                        <option value="both">Mixing + Mastering</option>
-                    </select>
-                </div>
-            </div>
+<div class="progress" id="progress-container" aria-live="polite">
+<div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+<dl class="progress-info">
+<div><dt>Uploaded</dt><dd id="progress-percent">0%</dd></div>
+<div><dt>Speed</dt><dd id="progress-speed">0 MB/s</dd></div>
+<div><dt>Time left</dt><dd id="progress-time">-- s</dd></div>
+</dl>
+<div><button type="button" id="cancel-btn" class="btn btn--danger">Cancel upload</button></div>
+</div>
 
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="song-title">Song Title *</label>
-                    <input type="text" id="song-title" name="song_title" required>
-                </div>
-                <div class="form-group">
-                    <label for="artist">Artist / Project Name *</label>
-                    <input type="text" id="artist" name="artist" required>
-                </div>
-            </div>
-
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="bpm">BPM (optional)</label>
-                    <input type="number" id="bpm" name="bpm" min="40" max="300">
-                </div>
-                <div class="form-group" style="visibility: hidden;">
-                    <label>&nbsp;</label>
-                    <input type="text" style="visibility: hidden;">
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label for="notes">Special Instructions / Notes</label>
-                <textarea id="notes" name="notes"></textarea>
-            </div>
-
-            <div class="file-upload">
-                <label for="file" class="file-label" id="file-label">
-                    <p>Drag and drop your files or folder here</p>
-                    <p style="font-size: 11px; color: #999; margin-top: 10px;">ZIP files, folders, or individual audio files (Chrome/Firefox/Edge support folder upload)</p>
-
-                    <div class="file-name" id="file-name"></div>
-                </label>
-                <input type="file" id="file" name="file" accept=".zip,.mp3,.wav,.flac,.m4a,.aiff,.ogg" multiple required>
-            </div>
-
-            <div class="progress-container" id="progress-container">
-                <div class="progress-bar">
-                    <div class="progress-fill" id="progress-fill"></div>
-                </div>
-                <div class="progress-info">
-                    <div class="progress-stat">
-                        <div class="progress-stat-label">Progress</div>
-                        <div class="progress-stat-value" id="progress-percent">0%</div>
-                    </div>
-                    <div class="progress-stat">
-                        <div class="progress-stat-label">Speed</div>
-                        <div class="progress-stat-value" id="progress-speed">0 MB/s</div>
-                    </div>
-                    <div class="progress-stat">
-                        <div class="progress-stat-label">Time Remaining</div>
-                        <div class="progress-stat-value" id="progress-time">-- s</div>
-                    </div>
-                </div>
-                <button type="button" id="cancel-btn" style="margin-top: 15px; padding: 10px 20px; background: #ff4444; color: white; border: none; border-radius: 4px; cursor: pointer; font-family: 'Fragment Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 1px;">Cancel Upload</button>
-            </div>
-
-            <button type="submit" id="submit-btn">Submit Project</button>
-        </form>
-    </div>
+<div class="form-foot">
+<button type="submit" id="submit-btn" class="btn btn--primary">Submit project</button>
+</div>
+</form>
+</div>
+</div>
+</main>
+<footer class="footer footer--small">
+<div class="container">
+<p class="mast"><svg class="mark" viewBox="0 0 48 32" aria-hidden="true"><rect class="mark-line" y="8" width="48" height="4" fill="currentColor"/><circle class="mark-seed" cx="24" cy="23" r="6" fill="var(--color-accent)"/></svg>Bhoomi Records</p>
+<div class="footer-row">
+<ul class="footer-links">
+<li><a href="/#releases">Releases</a></li>
+<li><a href="/#artists">Artists</a></li>
+<li><a href="/#contact">Contact</a></li>
+<li><a href="/mixing">Mixing</a></li>
+</ul>
+<p class="footer-legal">© 2025 Bhoomi Records</p>
+</div>
+</div>
+</footer>
 
     <script>
         const form = document.getElementById('mixing-form');
@@ -550,23 +150,18 @@
         const submitBtn = document.getElementById('submit-btn');
         const successDiv = document.getElementById('success-message');
 
-        fileLabel.addEventListener('click', () => fileInput.click());
-
         fileLabel.addEventListener('dragover', (e) => {
             e.preventDefault();
-            fileLabel.style.borderColor = '#CEF23C';
-            fileLabel.style.background = '#0f1510';
+            fileLabel.classList.add('is-over');
         });
 
         fileLabel.addEventListener('dragleave', () => {
-            fileLabel.style.borderColor = '#2a3a2a';
-            fileLabel.style.background = '#0a0e0b';
+            fileLabel.classList.remove('is-over');
         });
 
         fileLabel.addEventListener('drop', (e) => {
             e.preventDefault();
-            fileLabel.style.borderColor = '#2a3a2a';
-            fileLabel.style.background = '#0a0e0b';
+            fileLabel.classList.remove('is-over');
             if (e.dataTransfer.files.length > 0) {
                 fileInput.files = e.dataTransfer.files;
                 updateFileName();
@@ -611,12 +206,12 @@
             
             if (accessCode !== VALID_CODE) {
                 codeError.style.display = 'block';
-                document.getElementById('access-code').style.borderColor = '#ff6b6b';
+                document.getElementById('access-code').setAttribute('aria-invalid', 'true');
                 return;
             }
             
             codeError.style.display = 'none';
-            document.getElementById('access-code').style.borderColor = '#2a3a2a';
+            document.getElementById('access-code').removeAttribute('aria-invalid');
             
             submitBtn.disabled = true;
             submitBtn.textContent = 'Uploading...';
@@ -686,18 +281,18 @@
                             fileName.textContent = '';
                             progressContainer.classList.remove('show');
                             submitBtn.disabled = false;
-                            submitBtn.textContent = 'Submit Project';
+                            submitBtn.textContent = 'Submit project';
                             window.scrollTo(0, 0);
                         } else {
                             alert('Error submitting form: ' + (result.error || 'Unknown error'));
                             submitBtn.disabled = false;
-                            submitBtn.textContent = 'Submit Project';
+                            submitBtn.textContent = 'Submit project';
                             progressContainer.classList.remove('show');
                         }
                     } else {
                         alert('Error: Server returned status ' + xhr.status);
                         submitBtn.disabled = false;
-                        submitBtn.textContent = 'Submit Project';
+                        submitBtn.textContent = 'Submit project';
                         progressContainer.classList.remove('show');
                     }
                 });
@@ -707,7 +302,7 @@
                     window.currentXhr = null;
                     alert('Error uploading file');
                     submitBtn.disabled = false;
-                    submitBtn.textContent = 'Submit Project';
+                    submitBtn.textContent = 'Submit project';
                     progressContainer.classList.remove('show');
                 });
 
@@ -716,7 +311,7 @@
                     window.currentXhr = null;
                     alert('Upload cancelled');
                     submitBtn.disabled = false;
-                    submitBtn.textContent = 'Submit Project';
+                    submitBtn.textContent = 'Submit project';
                     progressContainer.classList.remove('show');
                 });
 
@@ -727,7 +322,7 @@
             } catch (error) {
                 alert('Error uploading file: ' + error.message);
                 submitBtn.disabled = false;
-                submitBtn.textContent = 'Submit Project';
+                submitBtn.textContent = 'Submit project';
             }
         });
 
@@ -739,5 +334,6 @@
             }
         });
     </script>
+<script src="/sand.js" defer></script>
 </body>
 </html>

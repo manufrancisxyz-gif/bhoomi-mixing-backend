@@ -1,441 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Track Review - Bhoomi Records</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/wavesurfer.js/7.7.10/wavesurfer.min.js"></script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Fragment Mono', 'Courier New', monospace;
-            background: #0a0e0b;
-            color: #e8e8e8;
-            line-height: 1.6;
-        }
-
-        header {
-            background: #0a0e0b;
-            padding: 20px 0;
-            border-bottom: 1px solid #2a3a2a;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .header-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 20px;
-            font-weight: 800;
-            letter-spacing: 2px;
-        }
-
-        .logo-accent {
-            color: #CEF23C;
-        }
-
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-
-        .player-section {
-            background: linear-gradient(135deg, #0f1510 0%, #0a0e0b 100%);
-            border: 1px solid #2a3a2a;
-            padding: 30px;
-            border-radius: 8px;
-            margin-bottom: 30px;
-        }
-
-        #waveform {
-            width: 100%;
-            height: 120px;
-            margin-bottom: 20px;
-            background: #0a0e0b;
-            border-radius: 4px;
-            border: 1px solid #2a3a2a;
-            cursor: pointer;
-        }
-
-        .waveform-controls {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-
-        .play-btn {
-            background: linear-gradient(135deg, #CEF23C 0%, #b8e040 100%);
-            color: #0a0e0b;
-            padding: 12px 16px;
-            border: none;
-            font-family: 'Fragment Mono', monospace;
-            font-size: 11px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            cursor: pointer;
-            border-radius: 6px;
-            transition: all 0.3s ease;
-            min-width: auto;
-            width: 44px;
-            height: 44px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0;
-        }
-
-        .play-btn:hover {
-            background: linear-gradient(135deg, #fff 0%, #CEF23C 100%);
-            transform: translateY(-2px);
-        }
-
-        .play-btn svg {
-            width: 20px;
-            height: 20px;
-        }
-
-        .time-display {
-            font-size: 12px;
-            color: #999;
-            flex: 1;
-            text-align: right;
-        }
-
-        .player-section {
-            background: linear-gradient(135deg, #0f1510 0%, #0a0e0b 100%);
-            border: 1px solid #2a3a2a;
-            padding: 30px;
-            border-radius: 8px;
-            margin-bottom: 30px;
-        }
-
-        .track-info {
-            margin-bottom: 24px;
-        }
-
-        .track-title {
-            font-size: 28px;
-            font-weight: 800;
-            margin-bottom: 8px;
-            color: #e8e8e8;
-        }
-
-        .track-artist {
-            color: #999;
-            font-size: 13px;
-        }
-
-        audio {
-            width: 100%;
-            margin-bottom: 20px;
-            background: #0a0e0b;
-        }
-
-        .player-controls {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-
-        .time-display {
-            font-size: 12px;
-            color: #999;
-            min-width: 100px;
-        }
-
-        button {
-            background: linear-gradient(135deg, #CEF23C 0%, #b8e040 100%);
-            color: #0a0e0b;
-            padding: 12px 24px;
-            border: none;
-            font-family: 'Fragment Mono', monospace;
-            font-size: 11px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            cursor: pointer;
-            border-radius: 6px;
-            transition: all 0.3s ease;
-        }
-
-        button:hover {
-            background: linear-gradient(135deg, #fff 0%, #CEF23C 100%);
-            transform: translateY(-2px);
-        }
-
-        button:disabled {
-            background: #666;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .error {
-            background: #1a0a0a;
-            border: 1px solid #ff6b6b;
-            padding: 20px;
-            border-radius: 6px;
-            color: #ff6b6b;
-            margin-bottom: 20px;
-            display: none;
-        }
-
-        .error.show {
-            display: block;
-        }
-
-        .comments-section {
-            margin-top: 40px;
-        }
-
-        .comments-header {
-            font-size: 18px;
-            font-weight: 800;
-            margin-bottom: 20px;
-            color: #e8e8e8;
-        }
-
-        .comment-form {
-            background: #0f1510;
-            border: 1px solid #2a3a2a;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 30px;
-        }
-
-        .form-group {
-            margin-bottom: 16px;
-        }
-
-        label {
-            display: block;
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 8px;
-            color: #CEF23C;
-        }
-
-        input[type="text"],
-        textarea {
-            width: 100%;
-            padding: 10px 12px;
-            background: #0a0e0b;
-            border: 1px solid #2a3a2a;
-            color: #e8e8e8;
-            font-family: 'Fragment Mono', monospace;
-            font-size: 12px;
-            border-radius: 4px;
-        }
-
-        input[type="text"]:focus,
-        textarea:focus {
-            outline: none;
-            border-color: #CEF23C;
-            box-shadow: 0 0 8px rgba(206, 242, 60, 0.2);
-        }
-
-        textarea {
-            resize: vertical;
-            min-height: 80px;
-        }
-
-        .timestamp-info {
-            font-size: 11px;
-            color: #999;
-            margin-top: 8px;
-        }
-
-        .comments-list {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .comment {
-            background: #0f1510;
-            border: 1px solid #2a3a2a;
-            padding: 16px;
-            border-radius: 6px;
-        }
-
-        .comment-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 8px;
-        }
-
-        .comment-author {
-            font-weight: 600;
-            color: #CEF23C;
-            font-size: 12px;
-        }
-
-        .comment-timestamp {
-            color: #999;
-            font-size: 11px;
-            cursor: pointer;
-            text-decoration: underline;
-        }
-
-        .comment-timestamp:hover {
-            color: #CEF23C;
-        }
-
-        .comment-text {
-            color: #e8e8e8;
-            font-size: 12px;
-            line-height: 1.5;
-        }
-
-        .comment-time {
-            font-size: 10px;
-            color: #666;
-            margin-top: 8px;
-        }
-
-        .no-comments {
-            color: #999;
-            font-size: 12px;
-            padding: 20px;
-            text-align: center;
-            background: #0f1510;
-            border-radius: 6px;
-            border: 1px dashed #2a3a2a;
-        }
-
-        .download-section {
-            background: linear-gradient(135deg, #0f2010 0%, #0a0e0b 100%);
-            border: 1px solid #2a5a2a;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 30px;
-        }
-
-        .download-section label {
-            color: #CEF23C;
-        }
-
-        .success-message {
-            background: #0f1510;
-            border: 1px solid #CEF23C;
-            padding: 16px;
-            border-radius: 6px;
-            color: #CEF23C;
-            font-size: 12px;
-            margin-top: 12px;
-            display: none;
-        }
-
-        .success-message.show {
-            display: block;
-        }
-
-        .loading {
-            display: inline-block;
-            color: #999;
-            font-size: 12px;
-            margin-top: 12px;
-        }
-    </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>Track Review - Bhoomi Records</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Instrument+Sans:wght@400;500&family=Fragment+Mono&display=swap" rel="stylesheet"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="stylesheet" href="/site.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wavesurfer.js/7.7.10/wavesurfer.min.js"></script>
 </head>
 <body>
-    <header>
-        <div class="header-content">
-            <div class="logo">BHOOMI <span class="logo-accent">RECORDS</span></div>
-            <a href="/" style="color: #999; text-decoration: none; font-size: 12px;">← Back</a>
-        </div>
-    </header>
+<nav class="nav" aria-label="Main">
+<div class="container">
+<a class="wordmark" href="/" aria-label="Bhoomi Records, home"><svg class="mark" viewBox="0 0 48 32" aria-hidden="true"><rect class="mark-line" y="8" width="48" height="4" fill="currentColor"/><circle class="mark-seed" cx="24" cy="23" r="6" fill="var(--color-accent)"/></svg>Bhoomi<span class="wm-tail"> Records</span></a>
+<ul class="nav-links">
+<li><a href="/#releases">Releases</a></li>
+<li><a href="/#artists">Artists</a></li>
+<li><a href="/#about">About</a></li>
+<li><a href="/#contact">Contact</a></li>
+</ul>
+<details class="menu">
+<summary>Menu</summary>
+<ul>
+<li><a href="/#releases">Releases</a></li>
+<li><a href="/#artists">Artists</a></li>
+<li><a href="/#about">About</a></li>
+<li><a href="/#contact">Contact</a></li>
+</ul>
+</details>
+<a class="btn btn--secondary" href="/mixing">Order mixing</a>
+</div>
+</nav>
+<main>
+<header class="track container">
+<h1 class="track-title" id="track-title">Loading…</h1>
+<p class="track-artist" id="track-artist"></p>
+<div class="wave-wrap">
+<div id="waveform" aria-label="Waveform. Click to move the playhead."></div>
+<div class="wave-controls">
+<button type="button" class="play-btn" id="play-btn" aria-label="Play or pause">
+<svg id="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+<svg id="pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display: none;"><path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/></svg>
+</button>
+<span class="time-display"><span id="current-time">0:00</span> / <span id="duration">0:00</span></span>
+<button type="button" class="btn btn--secondary" onclick="addCommentAtCurrentTime()">Comment at this moment</button>
+</div>
+</div>
+</header>
 
-    <div class="container">
-        <div id="error" class="error"></div>
+<div class="container review-grid">
+<section aria-labelledby="comments-h">
+<h2 id="comments-h">Notes on the mix</h2>
+<div class="comment-form">
+<div class="field"><label for="author-name">Your name</label><input type="text" id="author-name" autocomplete="name" required></div>
+<div class="field">
+<label for="comment-text">Comment</label>
+<textarea id="comment-text" rows="4" required></textarea>
+<p class="field-hint" id="timestamp-display">No moment picked: the comment is about the whole track.</p>
+</div>
+<div><button type="button" class="btn btn--primary" onclick="submitComment()">Post comment</button></div>
+</div>
+<ol id="comments-list" class="comments-list"></ol>
+</section>
 
-        <div class="player-section">
-            <div class="track-info">
-                <div class="track-title" id="track-title">Loading...</div>
-                <div class="track-artist" id="track-artist"></div>
-            </div>
-
-            <div id="waveform"></div>
-
-            <div class="waveform-controls">
-                <button class="play-btn" id="play-btn" title="Play">
-                    <svg id="play-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M8 5v14l11-7z"/>
-                    </svg>
-                    <svg id="pause-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="display: none;">
-                        <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
-                    </svg>
-                </button>
-                <span class="time-display">
-                    <span id="current-time">0:00</span> / <span id="duration">0:00</span>
-                </span>
-                <button onclick="addCommentAtCurrentTime()" style="margin-left: auto; padding: 10px 16px; font-size: 10px;">Comment at Time</button>
-            </div>
-        </div>
-
-        <div class="download-section">
-            <h3 style="color: #e8e8e8; margin-bottom: 16px; font-size: 16px;">Download Track</h3>
-            <div class="form-group">
-                <label for="download-code">Download Code *</label>
-                <input type="password" id="download-code" required>
-            </div>
-            <button onclick="handleDownload()" style="width: 100%;">Get Download Link</button>
-            <div id="download-success" class="success-message"></div>
-            <div id="download-loading" class="loading" style="display: none;">Processing...</div>
-        </div>
-
-        <div class="comments-section">
-            <h2 class="comments-header">Feedback & Comments</h2>
-
-            <div class="comment-form">
-                <div class="form-group">
-                    <label for="author-name">Your Name *</label>
-                    <input type="text" id="author-name" required>
-                </div>
-                <div class="form-group">
-                    <label for="comment-text">Comment *</label>
-                    <textarea id="comment-text" required></textarea>
-                    <div class="timestamp-info" id="timestamp-display">Timestamp: Not set (will comment on whole track)</div>
-                </div>
-                <button onclick="submitComment()" style="width: 100%;">Post Comment</button>
-            </div>
-
-            <div id="comments-list" class="comments-list"></div>
-        </div>
-    </div>
-
+<aside class="download" aria-labelledby="download-h">
+<h2 id="download-h">Download</h2>
+<p>Enter the download code we sent you to get the final file.</p>
+<div class="field"><label for="download-code">Download code</label><input type="password" id="download-code" autocomplete="off" required></div>
+<button type="button" class="btn btn--secondary btn--block" onclick="handleDownload()">Get download link</button>
+<p id="download-loading" style="display: none;">Checking the code…</p>
+<div id="download-success" class="success-message"></div>
+</aside>
+</div>
+</main>
+<div id="error" class="toast" role="alert"></div>
+<footer class="footer footer--small">
+<div class="container">
+<p class="mast"><svg class="mark" viewBox="0 0 48 32" aria-hidden="true"><rect class="mark-line" y="8" width="48" height="4" fill="currentColor"/><circle class="mark-seed" cx="24" cy="23" r="6" fill="var(--color-accent)"/></svg>Bhoomi Records</p>
+<div class="footer-row">
+<ul class="footer-links">
+<li><a href="/#releases">Releases</a></li>
+<li><a href="/#artists">Artists</a></li>
+<li><a href="/#contact">Contact</a></li>
+<li><a href="/mixing">Mixing</a></li>
+</ul>
+<p class="footer-legal">© 2025 Bhoomi Records</p>
+</div>
+</div>
+</footer>
     <script>
         const trackId = new URLSearchParams(window.location.search).get('id') || window.location.pathname.split('/').pop();
         const backendUrl = 'https://bhoomi-mixing-backend-production.up.railway.app';
         let currentTimestamp = null;
         let wavesurfer = null;
+        const tok = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
         // Initialize wavesurfer
         function initWavesurfer() {
             wavesurfer = WaveSurfer.create({
                 container: '#waveform',
-                waveColor: '#CEF23C',
-                progressColor: '#b8e040',
-                cursorColor: '#e8e8e8',
+                waveColor: tok('--color-rule-2'),
+                progressColor: tok('--color-accent'),
+                cursorColor: tok('--color-ink'),
                 barWidth: 3,
                 barHeight: 1,
                 barGap: 2,
@@ -530,19 +199,15 @@
                 const commentsList = document.getElementById('comments-list');
 
                 if (data.comments.length === 0) {
-                    commentsList.innerHTML = '<div class="no-comments">No comments yet. Be the first to share feedback!</div>';
+                    commentsList.innerHTML = '<li class="no-comments">No comments yet. Play the track and leave the first one.</li>';
                 } else {
                     commentsList.innerHTML = data.comments.map(comment => `
-                        <div class="comment">
-                            <div class="comment-header">
-                                <span class="comment-author">${escapeHtml(comment.author)}</span>
-                                <span class="comment-timestamp" onclick="seekToTime(${comment.timestamp})">
-                                    ${formatTime(comment.timestamp)}
-                                </span>
-                            </div>
-                            <div class="comment-text">${escapeHtml(comment.text)}</div>
-                            <div class="comment-time">Posted: ${new Date(comment.postedAt).toLocaleString()}</div>
-                        </div>
+                        <li class="comment">
+                            <button type="button" class="comment-timestamp" onclick="seekToTime(${Number(comment.timestamp) || 0})" aria-label="Play from ${formatTime(comment.timestamp)}">${formatTime(comment.timestamp)}</button>
+                            <span class="comment-author">${escapeHtml(comment.author)}</span>
+                            <p class="comment-text">${escapeHtml(comment.text)}</p>
+                            <span class="comment-time">${new Date(comment.postedAt).toLocaleString()}</span>
+                        </li>
                     `).join('');
                 }
             } catch (error) {
@@ -554,7 +219,7 @@
         function addCommentAtCurrentTime() {
             if (!wavesurfer) return;
             currentTimestamp = wavesurfer.getCurrentTime() || 0;
-            document.getElementById('timestamp-display').textContent = `Timestamp: ${formatTime(currentTimestamp)}`;
+            document.getElementById('timestamp-display').textContent = `Your comment will sit at ${formatTime(currentTimestamp)}.`;
             document.getElementById('author-name').focus();
         }
 
@@ -583,7 +248,7 @@
 
                 document.getElementById('author-name').value = '';
                 document.getElementById('comment-text').value = '';
-                document.getElementById('timestamp-display').textContent = 'Timestamp: Not set (will comment on whole track)';
+                document.getElementById('timestamp-display').textContent = 'No moment picked: the comment is about the whole track.';
                 currentTimestamp = null;
 
                 loadComments();
@@ -618,7 +283,13 @@
 
                 const data = await res.json();
                 const successDiv = document.getElementById('download-success');
-                successDiv.innerHTML = `<a href="${data.downloadUrl}" download="${data.fileName}" style="color: #CEF23C; text-decoration: underline;">Click here to download</a>`;
+                successDiv.innerHTML = '';
+                const dl = document.createElement('a');
+                dl.className = 'btn btn--primary';
+                dl.href = data.downloadUrl;
+                dl.download = data.fileName || '';
+                dl.textContent = 'Download the track';
+                successDiv.appendChild(dl);
                 successDiv.classList.add('show');
                 document.getElementById('download-code').value = '';
 
