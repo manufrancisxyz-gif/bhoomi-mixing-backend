@@ -245,15 +245,24 @@
             }
         }
 
+        // SHA-256 of the access code, so the code itself is not in the page.
+        // To change the code, run: printf 'newcode' | shasum -a 256
+        const ACCESS_CODE_HASH = '86ac1022e33315968fbb345db7e41855b2ea23179774f3699823b3c6c9f0039c';
+
+        async function sha256Hex(text) {
+            const bytes = new TextEncoder().encode(text);
+            const digest = await crypto.subtle.digest('SHA-256', bytes);
+            return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+        }
+
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             
             // Validate access code
-            const accessCode = document.getElementById('access-code').value;
+            const accessCode = document.getElementById('access-code').value.trim();
             const codeError = document.getElementById('code-error');
-            const VALID_CODE = 'bhoomi1618'; // Change this to your desired access code
             
-            if (accessCode !== VALID_CODE) {
+            if (await sha256Hex(accessCode) !== ACCESS_CODE_HASH) {
                 codeError.style.display = 'block';
                 document.getElementById('access-code').setAttribute('aria-invalid', 'true');
                 return;
