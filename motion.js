@@ -45,7 +45,6 @@
   const hero = field.querySelector('[data-beat="hero"]');
   const rel = field.querySelector('[data-beat="releases"]');
   const yearEl = field.querySelector('[data-year]');
-  const modeEl = field.querySelector('[data-mode]');
   const sand = Sand(canvas, { pointerHost: field });
   sand.set(HERO_MODE);
 
@@ -64,7 +63,6 @@
     });
     yearEl.textContent = items[i].dataset.year;
   }
-  const showMode = (m) => { const s = `${m[0]} : ${m[1]}`; if (modeEl.textContent !== s) modeEl.textContent = s; };
 
   function render() {
     const rect = field.getBoundingClientRect();
@@ -85,7 +83,6 @@
 
     if (p < BEATS.dig[0]) {
       sand.set(HERO_MODE, modes[0], smoothstep(range(p, 0.04, 0.12)));
-      showMode(p < 0.08 ? HERO_MODE : modes[0]);
       setCurrent(0);
       return;
     }
@@ -94,7 +91,6 @@
     const travel = smoothstep(range(g - i, BEATS.hold, 1));
     sand.set(modes[i], modes[i + 1], travel);
     const now = Math.round(i + travel);
-    showMode(modes[now]);
     setCurrent(now);
   }
   render();
